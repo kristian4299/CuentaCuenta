@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuenta Cuentas - Dividir gastos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div class="contenedor">
+    <header class="cabecera">
+      <h1 class="titulo">Cuenta Cuentas</h1>
+      <p class="subtitulo">Dividí los gastos según lo que gana cada uno</p>
+    </header>
+
+    <main class="contenido">
+      <!-- Paso 1: Cantidad de personas -->
+      <section class="paso paso-activo" id="paso-personas" data-paso="1">
+        <h2 class="paso-titulo">¿Cuántas personas dividen los gastos?</h2>
+        <div class="opciones-personas">
+          <button type="button" class="btn-opcion" data-personas="1">1</button>
+          <button type="button" class="btn-opcion" data-personas="2">2</button>
+          <button type="button" class="btn-opcion" data-personas="3">3</button>
+          <button type="button" class="btn-opcion" data-personas="4">4</button>
+        </div>
+      </section>
+
+      <!-- Paso 2: Nombres -->
+      <section class="paso" id="paso-nombres" data-paso="2">
+        <div class="paso-nav">
+          <button type="button" class="btn-volver" id="btn-volver-nombres">Volver atrás</button>
+        </div>
+        <h2 class="paso-titulo">Nombre de cada persona</h2>
+        <p class="paso-desc">Así después vemos quién pone cuánto.</p>
+        <form class="form-nombres" id="form-nombres">
+          <div class="lista-nombres" id="lista-nombres"></div>
+          <button type="submit" class="btn-primario">Siguiente</button>
+        </form>
+      </section>
+
+      <!-- Paso 3: Sueldos -->
+      <section class="paso" id="paso-sueldos" data-paso="3">
+        <div class="paso-nav">
+          <button type="button" class="btn-volver" id="btn-volver-sueldos">Volver atrás</button>
+        </div>
+        <h2 class="paso-titulo">Ingresá el sueldo de cada uno</h2>
+        <p class="paso-desc">Así se reparte de forma justa: quien gana más pone más.</p>
+        <form class="form-sueldos" id="form-sueldos">
+          <div class="lista-sueldos" id="lista-sueldos"></div>
+          <button type="submit" class="btn-primario">Siguiente</button>
+        </form>
+      </section>
+
+      <!-- Paso 4: Servicios -->
+      <section class="paso" id="paso-servicios" data-paso="4">
+        <div class="paso-nav">
+          <button type="button" class="btn-volver" id="btn-volver-servicios">Volver atrás</button>
+        </div>
+        <h2 class="paso-titulo">Agregá los servicios y el precio</h2>
+        <form class="form-servicios" id="form-servicios">
+          <div class="input-grupo">
+            <label for="nombre-servicio">Nombre del servicio</label>
+            <input type="text" id="nombre-servicio" placeholder="Ej: Luz, Gas, Alquiler..." autocomplete="off">
+          </div>
+          <div class="input-grupo">
+            <label for="precio-servicio">Precio total ($)</label>
+            <input type="number" id="precio-servicio" placeholder="0" min="0" step="0.01" inputmode="decimal">
+          </div>
+          <button type="submit" class="btn-secundario" id="btn-agregar-servicio">Agregar</button>
+        </form>
+        <ul class="lista-servicios" id="lista-servicios"></ul>
+        <div class="accion-final">
+          <button type="button" class="btn-primario btn-grande" id="btn-listado-terminado">Listado terminado</button>
+        </div>
+      </section>
+
+      <!-- Paso 5: Resultado -->
+      <section class="paso" id="paso-resultado" data-paso="5">
+        <div class="paso-nav">
+          <button type="button" class="btn-volver" id="btn-volver-resultado">Volver atrás</button>
+        </div>
+        <h2 class="paso-titulo">Cuánto pone cada uno</h2>
+        <div class="resumen-total" id="resumen-total"></div>
+        <ul class="lista-resultados" id="lista-resultados"></ul>
+        <button type="button" class="btn-primario" id="btn-empezar-otra">Empezar de nuevo</button>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <p>División proporcional por ingreso</p>
+    </footer>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
